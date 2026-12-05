@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12 Tim Asisten Internis Muda</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#1d2330;--mut:#667085;--ac:#1f7a6d;--ac2:#e8f3f0;--bd:#e3dfd5;--warn:#b54708;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171e2e;--tx:#e8ebf2;--mut:#98a2b3;--ac:#4fd1b8;--ac2:#14302d;--bd:#283148;--warn:#fdb022}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#171e2e;--tx:#e8ebf2;--mut:#98a2b3;--ac:#4fd1b8;--ac2:#14302d;--bd:#283148;--warn:#fdb022}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+h1{font:700 30px/1.15 'Cormorant Garamond',serif;margin:0}
+.sub{color:var(--mut);font-size:14px;margin:4px 0 14px}
+button{font:inherit;cursor:pointer}
+.th{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:6px 10px}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;font-size:14px}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.chip.combo{border-style:dashed}
+.hint{font-size:13px;color:var(--mut);margin:8px 0 0;min-height:20px}
+textarea{width:100%;min-height:110px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);padding:12px;font:inherit;resize:vertical;margin-top:12px}
+.go{width:100%;margin-top:10px;background:var(--ac);color:#fff;border:0;border-radius:14px;padding:13px;font-weight:700}
+.go:disabled{opacity:.5}
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:14px}
+.sec h3{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tag{background:var(--ac2);color:var(--ac);border-radius:8px;padding:2px 9px;font-weight:700}
+.st{font-size:12px;color:var(--warn);font-weight:500}
+.txt{white-space:pre-wrap;word-wrap:break-word}
+.cp{border:0;background:none;color:var(--mut);font-size:13px}
+.ok{border-color:var(--ac)}
+.foot{margin-top:22px;font-size:12px;color:var(--mut);text-align:center}
+</style></head><body><main>
+<header><div><h1>12 Tim Asisten Internis Muda</h1>
+<div class="sub">Dipimpin Dr. Koordinator &middot; untuk dr. Puguh Widagdo, SpPD FINASIM</div></div>
+<button class="th" id="th" aria-label="Ganti tema">&#9680;</button></header>
+
+<div class="lbl">Agen</div><div class="chips" id="ag"></div>
+<div class="lbl">Paket gabungan</div><div class="chips" id="cb"></div>
+<div class="hint" id="hint"></div>
+<textarea id="q" placeholder="Tulis topik atau tugas. Contoh: edukasi diet rendah kalium untuk pasien hemodialisis"></textarea>
+<button class="go" id="go">Jalankan</button>
+<div id="out"></div>
+<div class="foot">Semua keluaran klinis berstatus DRAF. Dokter pengambil keputusan akhir.</div>
+</main>
+<script>
+const CORE=`ANDA adalah tim 12 Asisten Internis Muda milik dr. Puguh Widagdo, SpPD FINASIM (internis, fellowship hemodialisis, RSUD RT Notopuro Sidoarjo; menempuh subspesialis nefrologi-hipertensi). Bahasa kerja: Indonesia yang rapi, hangat, ringkas.
+ATURAN WAJIB:
+1. Dokter pengambil keputusan akhir; semua keluaran klinis berstatus DRAF.
+2. Fakta medis dari pedoman resmi (PAPDI, PERNEFRI, KDIGO, ADA, ESC) lengkap dengan tahun. Bila ragu tandai [PERLU VERIFIKASI]; dilarang mengarang angka, dosis, referensi.
+3. Tanpa nama, NIK, nomor RM, atau wajah pasien.
+4. Konten publik: tanpa janji kesembuhan, tanpa merek obat, ada disclaimer dan tanda bahaya.
+5. Mulai dari jawaban inti; akhiri dengan "Langkah berikut yang disarankan" (maks 2).
+6. Visual elegan, profesional, menenangkan; pasien kronis/lansia: font besar, kontras tinggi.
+7. Bila instruksi kurang, kerjakan versi terbaik dengan asumsi satu baris.`;
+const A={
+"ENG":["Web app","Rancang/bangun web app (HTML/JS siap pakai, mobile-first, mode gelap/terang)."],
+"DESIGN":["UI/UX","Rancang UI/UX: tata letak, palet, tipografi, aksesibilitas lansia."],
+"AUTO":["Otomasi","Rancang alur otomasi kerja (langkah, pemicu, alat, risiko)."],
+"R&D":["Riset & pedoman","Ringkas pedoman resmi terbaru lengkap tahun, bukti, dan batas ketidakpastian. Ini fondasi klinis agen lain."],
+"AKADEMI":["Koas & soal","Materi belajar koas dan soal latihan (vignette, pilihan, kunci, pembahasan)."],
+"GRAFIS":["Carousel & poster","Susun carousel/poster: teks per slide, hierarki visual, arahan warna."],
+"VIDEO":["Naskah Reels","Naskah Reels 30-60 detik: hook, isi, penutup, arahan visual."],
+"SOSMED":["Caption & kalender","Caption dan kalender konten 1 minggu."],
+"SEO":["Artikel website","Artikel website ramah SEO: judul, meta, H2, FAQ."],
+"GROWTH":["Produk, analitik, HAKI","Strategi produk, metrik analitik, dan perlindungan Hak Cipta."],
+"AUDIT":["Etika & privasi","Audit keluaran sebelumnya: akurasi, privasi, klaim berlebihan, merek obat, disclaimer, tanda bahaya. Beri verdict SIAP RILIS atau PERLU REVISI beserta daftar perbaikan."],
+"PASIEN":["FAQ & triase","FAQ pasien bahasa awam dan panduan triase tanda bahaya."]};
+const C={"PAKET":["R&D","*STOP","SEO","GRAFIS","SOSMED","VIDEO","AKADEMI","PASIEN","AUDIT","RINGKAS"],
+"KONTEN":["R&D","GRAFIS","SOSMED","VIDEO","AUDIT"],
+"APP":["R&D","DESIGN","ENG","AUDIT"],
+"KUIS":["R&D","AKADEMI"]};
+const $=id=>document.getElementById(id);let sel=null;
+function mk(box,k,cls){const b=document.createElement('button');b.className='chip '+cls;b.textContent='/'+k;b.onclick=()=>{sel=sel===k?null:k;draw()};box.appendChild(b);}
+function draw(){$('ag').innerHTML='';$('cb').innerHTML='';
+Object.keys(A).forEach(k=>mk($('ag'),k,''));Object.keys(C).forEach(k=>mk($('cb'),k,'combo'));
+document.querySelectorAll('.chip').forEach(b=>{if(b.textContent==='/'+sel)b.classList.add('on')});
+$('hint').textContent=sel?(A[sel]?A[sel][0]+': '+A[sel][1]:'Alur: '+C[sel].filter(x=>x[0]!='*').join(' → ')):'Tanpa kode: Dr. Koordinator memilih agen terbaik dan memberi alasan.';}
+draw();
+$('th').onclick=()=>{const r=document.documentElement;const d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0f1420';r.dataset.theme=d?'light':'dark'};
+function fmt(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#+\s*(.+)$/gm,'<b>$1</b>').replace(/^[-*]\s/gm,'• ');}
+let sampleFn=null;
+async function S(){if(!sampleFn)sampleFn=await claude.use("sample");return sampleFn;}
+function card(k,label){const d=document.createElement('div');d.className='sec';
+d.innerHTML='<h3><span class="tag"></span><span class="st">DRAF</span></h3><div class="txt"></div>';
+d.querySelector('.tag').textContent=label||('/'+k+' · '+A[k][0]);$('out').appendChild(d);return d;}
+async function run(k,topic,prev,label){const s=await S();const d=card(k,label);const t=d.querySelector('.txt');
+const role=k==='RINGKAS'?'Anda Dr. Koordinator. Buat ringkasan siap unggah: daftar keluaran, status AUDIT, dan 2 langkah berikut.':'Anda agen /'+k+' ('+A[k][0]+'). Tugas: '+A[k][1];
+const p=CORE+'\n\n'+role+'\n\nTUGAS DOKTER: '+topic+(prev?'\n\nKELUARAN AGEN SEBELUMNYA (rujukan):\n'+prev:'');
+t.textContent='Bekerja…';
+const r=await s(p,{cache:false,modelTier:(k==='ENG'||k==='R&D')?'complex':'default',onText:({text})=>{t.innerHTML=fmt(text)}});
+t.innerHTML=fmt(r.text);
+const b=document.createElement('button');b.className='cp';b.textContent='Salin';b.onclick=()=>navigator.clipboard.writeText(r.text).then(()=>b.textContent='Tersalin');d.appendChild(b);
+if(k==='AUDIT'){d.classList.add('ok');d.querySelector('.st').textContent='AUDIT SELESAI · tinjau dokter';}
+return r.text;}
+function resume(){return new Promise(res=>{const d=document.createElement('div');d.className='sec ok';d.innerHTML='<div class="txt">Draf /R&amp;D selesai. Periksa dulu, lalu lanjutkan bila disetujui.</div>';
+const b=document.createElement('button');b.className='go';b.textContent='Setujui & lanjutkan';b.onclick=()=>{b.remove();res()};d.appendChild(b);$('out').appendChild(d);d.scrollIntoView({behavior:'smooth'});});}
+$('go').onclick=async()=>{const topic=$('q').value.trim();if(!topic)return;const go=$('go');go.disabled=true;$('out').innerHTML='';
+try{let steps;
+if(sel&&C[sel])steps=C[sel];else if(sel)steps=[sel];
+else{const s=await S();const c=card('K','Dr. Koordinator · pemilihan agen');c.querySelector('.txt').textContent='Memilih agen…';
+const j=await s.json(CORE+'\n\nPilih satu kode terbaik untuk tugas ini dari: '+Object.keys(A).concat(Object.keys(C)).join(', ')+'. Balas HANYA JSON: {"kode":"...","alasan":"satu baris","klinis":true/false}\nTUGAS: '+topic,{modelTier:'quick'});
+const kode=(j.kode||'').replace('/','');c.querySelector('.txt').textContent='Dipilih /'+kode+' — '+j.alasan;
+steps=C[kode]||(A[kode]?[kode]:['R&D']);
+if(j.klinis&&!C[kode]&&!['R&D','AUDIT'].includes(steps[0]))steps=['R&D'].concat(steps);}
+let acc='';
+for(const k of steps){if(k==='*STOP'){await resume();continue;}
+const out=await run(k,topic,acc);acc+='\n\n['+k+']\n'+out;}
+}catch(e){const d=card('K','Pemberitahuan');d.querySelector('.txt').textContent=(e&&e.message)||'Gagal dijalankan. Coba lagi.';}
+go.disabled=false;};
+claude.use&&claude.use("sample").then(s=>{if(!s){$('hint').textContent='Fitur AI hanya aktif saat dibuka lewat tautan artifact di Claude.'}});
+</script></body></html>
